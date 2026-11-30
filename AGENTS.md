@@ -1,0 +1,45 @@
+# AGENTS.md
+
+Instructions for AI coding agents working in this repository. If a user's request
+disagrees with this file, the user wins.
+
+## Project
+
+Public agent skills for the Lafke CLI (https://github.com/lafke/lafke). Each skill is a
+`SKILL.md` that tells an AI coding agent when and how to run `lafke` commands. The repository
+holds no code, only Markdown. Users install the skills with `npx skills add lafke/skills`.
+
+## Layout
+
+- `skills/<name>/SKILL.md`: one directory per skill, named like the skill in lowercase with
+  hyphens. Current skills: `lafke` (doctor, security), `lafke-dependency-security` (scan,
+  lock, verify, audit) and `lafke-sast` (sast).
+- `README.md`: for users. How to install and use the skills. Keep the skill table in sync.
+- `AGENTS.md`: this file.
+
+## Rules
+
+- Every `SKILL.md` starts with YAML frontmatter: `name` (equal to the directory name) and
+  `description`. The description says what the skill does and when to use it, because the
+  agent chooses a skill from it.
+- Check every command and flag against the CLI before writing it: run `lafke <command> --help`
+  or read `internal/cli` in `lafke/lafke`. Do not document a flag that does not exist.
+- The skills describe the CLI as released, not private source. Do not mention the contents
+  of the private `lafke/engine` repository.
+- A skill must not tell the agent to bypass a safeguard: no `--skip-attestation`, `--no-fail`,
+  accepting findings or re-locking to pass a check unless the user asks.
+- Never put a secret, token or real finding in a skill or example. Never print a secret value.
+- Keep each skill short and scannable: tables, one command per line, no marketing language.
+- The name is `Lafke` in prose and `lafke` in code, commands, package names and URLs.
+- The first heading of `README.md` is `Lafke skills`, following the brand rule in
+  `lafke/brand`.
+- Code, comments, commit messages, and everything published to GitHub are in English.
+- Every commit message follows Conventional Commits, is all lowercase, and is 35 to 55
+  characters long, counting the whole subject line (e.g. `docs(sast): add the assume-params caveat`).
+  Check the length before committing.
+
+## Before you commit
+
+Check the frontmatter of each `SKILL.md` and that the table in `README.md` matches the
+directories under `skills/`. If a check cannot run, say so in your final message instead of
+committing as if it passed.
